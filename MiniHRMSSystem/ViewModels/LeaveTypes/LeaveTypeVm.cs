@@ -1,4 +1,4 @@
-﻿namespace OfficeHub.ViewModels.LeaveTypes
+﻿namespace MiniHRMSSystem.ViewModels.LeaveTypes
 {
     public class LeaveTypeVm
     {

@@ -1,4 +1,4 @@
-﻿namespace OfficeHub.ViewModels.Departments
+﻿namespace MiniHRMSSystem.ViewModels.Departments
 {
     public class DepartmentVm
     {

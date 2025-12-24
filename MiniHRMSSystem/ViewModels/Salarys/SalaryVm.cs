@@ -1,4 +1,4 @@
-﻿namespace OfficeHub.ViewModels.Salarys
+﻿namespace MiniHRMSSystem.ViewModels.Salarys
 {
     public class SalaryVm
     {

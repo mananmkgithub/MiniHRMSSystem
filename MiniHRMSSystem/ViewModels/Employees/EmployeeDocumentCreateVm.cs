@@ -1,4 +1,4 @@
-﻿namespace OfficeHub.ViewModels.Employees
+﻿namespace MiniHRMSSystem.ViewModels.Employees
 {
     public class EmployeeDocumentCreateVm
     {

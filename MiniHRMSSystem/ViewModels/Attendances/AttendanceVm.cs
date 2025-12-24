@@ -1,4 +1,4 @@
-﻿namespace OfficeHub.ViewModels.Attendances
+﻿namespace MiniHRMSSystem.ViewModels.Attendances
 {
     public class AttendanceVm
     {
