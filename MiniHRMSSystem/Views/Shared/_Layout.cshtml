@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OfficeHub</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/OfficeHub.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+
+    <!-- ===== Header ===== -->
+    <header class="oh-header shadow-sm d-flex align-items-center justify-content-between px-4">
+        <div class="brand">Office<span>Hub</span></div>
+        <div class="nav-btns">
+            @* Add buttons if needed *@
+        </div>
+    </header>
+
+    <!-- ===== Main Wrapper ===== -->
+    <div class="oh-body-wrapper px-3">
+        <main class="oh-main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ===== Footer ===== -->
+    <footer class="oh-footer text-center">
+        © @DateTime.Now.Year OfficeHub · All Rights Reserved
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

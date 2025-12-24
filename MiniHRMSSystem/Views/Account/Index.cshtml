@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper">
+    <div class="login-card shadow-lg p-4 rounded-4">
+        <h2 class="text-center mb-3 fw-bold">Welcome Back</h2>
+        <p class="text-center text-muted mb-4">Login to your OfficeHub account</p>
+        <form method="post">
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control form-control-lg" name="Email"
+                       placeholder="Enter your email"/>
+            </div>
+            <!-- Password -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control form-control-lg" name="Password"
+                       placeholder="Enter your password"/>
+            </div>
+            <!-- Login Button -->
+            <button type="submit" class="btn btn-primary w-100 btn-lg mt-2">
+                Login
+            </button>
+        </form>
+        <!-- Forgot Password -->
+        <div class="text-center mt-3">
+            <a href="/Account/ForgotPassword" class="text-decoration-none fw-semibold text-primary">
+                Forgot Password?
+            </a>
+        </div>
+    </div>
+</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/login.css"/>
+}
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

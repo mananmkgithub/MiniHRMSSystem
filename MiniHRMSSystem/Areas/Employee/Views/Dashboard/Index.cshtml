@@ -1,0 +1,15 @@
+﻿
+@{
+    ViewData["Title"] = "Employee Dashboard";
+    Layout = "/Areas/Employee/Views/Shared/_EmployeeLayout.cshtml";
+}
+<div class="dashboard-container">
+    <h2 class="page-title">Emp Dashboard</h2>
+    <!-- Cards -->
+    <partial name="_PartialCard"/>
+    <!-- Recent Cards -->
+    <partial name="_PartialRecentCard"/>
+</div>
+@section Styles {
+    <link rel="stylesheet" href="~/css/Employee/dashboard.css" />
+}

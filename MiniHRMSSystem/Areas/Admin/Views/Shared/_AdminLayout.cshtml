@@ -1,0 +1,23 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Admin | OfficeHub</title>
+    <partial name="_PartialCss"/>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="admin-dark">
+    <!-- TOP NAV -->
+    <partial name="_PartialTopnav"/>
+    <!-- SIDEBAR -->
+    <partial name="_PartialSidebar" />
+    <!-- MAIN CONTENT -->
+    <main class="admin-content">
+        @RenderBody()
+    </main>
+    <!-- ALL JS -->
+    <partial name="_PartialAllLayoutJs" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

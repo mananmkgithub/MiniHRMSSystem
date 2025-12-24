@@ -1,0 +1,92 @@
+﻿<aside class="sidebar" id="sidebarMenu">
+    <div class="profile">
+        <div class="avatar">OH</div>
+        <p class="role">Super Admin</p>
+    </div>
+    <nav>
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="main-link active">
+            <i class="icon">🏠</i>
+            <span>Dashboard</span>
+        </a>
+        <!-- Employees -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">👨‍💼</i> Employees</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Employees">Employee List</a>
+                <a asp-action="Create" asp-controller="Employees">Add Employee</a>
+            </div>
+        </div>
+
+        <!-- Departments -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">🏢</i> Departments</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Departments">Department List</a>
+                <a asp-action="Create" asp-controller="Departments">Add Department</a>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">📅</i> Attendance</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Attendance">Attendance Records</a>
+                <a asp-action="Manual" asp-controller="Attendance">Manual Update</a>
+            </div>
+        </div>
+
+        <!-- Leaves -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">🌴</i> Leaves</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Leaves">Leave Requests</a>
+                <a asp-action="Index" asp-controller="LeaveTypes">Leave Types</a>
+            </div>
+        </div>
+
+        <!-- Payroll -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">💰</i> Payroll</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Payroll">Salary Records</a>
+                <a asp-action="Generate" asp-controller="Payroll">Generate Payroll</a>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">🛂</i> User Management</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-action="Index" asp-controller="Roles">Roles & Permissions</a>
+                <a asp-action="Index" asp-controller="Users">Users</a>
+            </div>
+        </div>
+
+        <a asp-controller="Reports" asp-action="Index" class="main-link">
+            <i class="icon">📊</i> Reports
+        </a>
+
+        <a asp-controller="Settings" asp-action="Index" class="main-link">
+            <i class="icon">⚙️</i> Settings
+        </a>
+
+    </nav>
+</aside>

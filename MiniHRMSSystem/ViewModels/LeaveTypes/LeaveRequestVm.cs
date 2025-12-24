@@ -1,0 +1,13 @@
+﻿namespace OfficeHub.ViewModels.LeaveTypes
+{
+    public class LeaveRequestVm
+    {
+        public int Id { get; set; }
+        public int EmployeeId { get; set; }
+        public string EmployeeName { get; set; }
+        public string LeaveTypeName { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string Status { get; set; }
+    }
+}

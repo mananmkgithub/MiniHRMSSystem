@@ -1,0 +1,117 @@
+﻿/* Dashboard Container */
+.dashboard-container {
+    padding: 22px;
+}
+
+/* Page Title */
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+/* Base Card */
+.card {
+    padding: 20px;
+    border-radius: 14px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transition: transform 0.2s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .card h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+        font-weight: 500;
+    }
+
+    .card .value {
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+/* Premium Gradient Colors */
+.gradient-blue {
+    background: linear-gradient(135deg, #5aa8ff, #0066ff);
+}
+
+.gradient-purple {
+    background: linear-gradient(135deg, #ff7de9, #b800c8);
+}
+
+.gradient-green {
+    background: linear-gradient(135deg, #7dffcf, #00b47a);
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, #ffdd7d, #ff8800);
+}
+
+/* Recent Table Card */
+.recent-card {
+    background:#9333ea;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+    .recent-card h3 {
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+    table th, table td {
+        padding: 12px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+/* Status Badges */
+.status {
+    padding: 6px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    color: #fff;
+    font-weight: 500;
+}
+
+    .status.pending {
+        background: #f0ad4e;
+    }
+
+    .status.approved {
+        background: #5cb85c;
+    }
+
+    .status.rejected {
+        background: #d9534f;
+    }
+
+/* Responsive */
+@media (max-width: 600px) {
+    .page-title {
+        font-size: 22px;
+    }
+
+    table th, table td {
+        font-size: 14px;
+    }
+}

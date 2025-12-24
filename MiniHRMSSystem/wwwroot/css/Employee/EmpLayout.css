@@ -1,0 +1,216 @@
+﻿/* GLOBAL DARK THEME */
+.admin-dark {
+    margin: 0;
+    background: #0d1117;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* TOP BAR */
+.topbar {
+    position: fixed;
+    top: 0;
+    height: 65px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    background: rgba(22, 27, 34, 0.75);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 22px;
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 19px;
+    font-weight: 600;
+    color: #a78bfa;
+}
+
+/* MENU BUTTON (MOBILE) */
+.menu-btn {
+    background: transparent;
+    border: 1px solid #30363d;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 20px;
+    color: #e2e8f0;
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .menu-btn {
+        display: block;
+    }
+}
+
+.logout-btn {
+    background: #ef4444;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    color: white;
+    transition: .2s;
+}
+
+    .logout-btn:hover {
+        background: #dc2626;
+    }
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    position: fixed;
+    top: 65px;
+    left: 0;
+    height: calc(100vh - 65px);
+    background: rgba(22, 27, 34, 0.85);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    padding-top: 25px;
+    transition: .3s ease;
+    overflow-y: auto;
+    z-index: 1;
+}
+
+    /* SCROLLBAR */
+    .sidebar::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+        background: #30363d;
+        border-radius: 10px;
+    }
+
+/* PROFILE */
+.profile {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg,#7c3aed,#9333ea);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    border-radius: 50%;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.role {
+    color: #9ca3af;
+    margin-top: 10px;
+}
+
+/* MAIN NAV LINKS */
+.main-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    margin: 6px 12px;
+    background: transparent;
+    color: #cbd5e1;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: .25s;
+}
+
+    .main-link:hover {
+        background: rgba(147, 51, 234, 0.2);
+        color: #a78bfa;
+        transform: translateX(4px);
+    }
+
+    .main-link.active {
+        background: #9333ea;
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 0 10px rgba(147,51,234,0.5);
+    }
+
+/* COLLAPSIBLE MENU GROUP */
+.menu-group {
+    margin: 8px 12px;
+}
+
+/* COLLAPSE BUTTON */
+.menu-toggle {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: none;
+    padding: 13px 18px;
+    color: #cbd5e1;
+    font-size: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: .25s;
+}
+
+    .menu-toggle:hover {
+        background: rgba(147, 51, 234, 0.25);
+        color: #a78bfa;
+    }
+
+    .menu-toggle .arrow {
+        transition: .3s ease;
+    }
+
+    .menu-toggle.open .arrow {
+        transform: rotate(90deg);
+    }
+
+/* SUBMENU */
+.submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease;
+    background: rgba(255,255,255,0.05);
+    border-left: 2px solid #9333ea;
+    border-radius: 8px;
+}
+
+    .submenu a {
+        padding: 10px 32px;
+        display: block;
+        color: #cbd5e1;
+        font-size: 14px;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+        .submenu a:hover {
+            background: rgba(147, 51, 234, 0.3);
+            color: #fff;
+        }
+
+/* MAIN CONTENT */
+.admin-content {
+    margin-left: 250px;
+    padding: 95px 35px 35px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .sidebar {
+        transform: translateX(-250px);
+    }
+
+        .sidebar.open {
+            transform: translateX(0);
+        }
+
+    .admin-content {
+        margin-left: 0;
+    }
+}

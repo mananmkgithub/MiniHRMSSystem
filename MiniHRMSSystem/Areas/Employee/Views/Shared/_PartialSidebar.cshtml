@@ -1,0 +1,61 @@
+﻿<aside class="sidebar" id="sidebarMenu">
+    <div class="profile">
+        <div class="avatar">EMP</div>
+        <p class="role">Employee</p>
+    </div>
+
+    <nav>
+
+        <!-- Dashboard -->
+        <a asp-area="Employee" asp-controller="Dashboard" asp-action="Index"
+           class="main-link active">
+            <i class="icon">🏠</i> Dashboard
+        </a>
+
+        <!-- Attendance -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">📅</i> My Attendance</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-controller="Attendance" asp-action="MyAttendance">Attendance Summary</a>
+                <a asp-controller="Attendance" asp-action="Monthly">Monthly Report</a>
+            </div>
+        </div>
+
+        <!-- Leaves -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">🌴</i> My Leaves</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-controller="Leaves" asp-action="Apply">Apply Leave</a>
+                <a asp-controller="Leaves" asp-action="MyLeaves">My Leave History</a>
+            </div>
+        </div>
+
+        <!-- Payroll -->
+        <div class="menu-group">
+            <button class="menu-toggle">
+                <span><i class="icon">💰</i> My Salary</span>
+                <i class="arrow">▸</i>
+            </button>
+            <div class="submenu">
+                <a asp-controller="Payroll" asp-action="MySlips">Salary Slips</a>
+            </div>
+        </div>
+
+        <!-- Announcements -->
+        <a asp-controller="Announcements" asp-action="Index" class="main-link">
+            <i class="icon">📢</i> Announcements
+        </a>
+
+        <!-- Profile -->
+        <a asp-controller="Profile" asp-action="Index" class="main-link">
+            <i class="icon">👤</i> My Profile
+        </a>
+
+    </nav>
+</aside>
