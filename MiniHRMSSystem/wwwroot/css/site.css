@@ -60,3 +60,79 @@ body {
         font-size: 20px;
     }
 }
+
+/* ============ GLOBAL DARK THEME ============ */
+body.oh-dark {
+    background: #0d1117;
+    color: #c9d1d9;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ======= Header ======= */
+.oh-header {
+    height: 60px;
+    background: #161b22;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px);
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+    .brand span {
+        color: #58a6ff;
+    }
+
+/* ======= Buttons ======= */
+.btn-primary {
+    background: #238636 !important;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background: #2ea043 !important;
+    }
+
+.btn-outline-primary {
+    border-color: #58a6ff !important;
+    color: #58a6ff !important;
+}
+
+    .btn-outline-primary:hover {
+        background: #58a6ff !important;
+        color: #0d1117 !important;
+    }
+
+/* ======= Body Wrapper ======= */
+.oh-body-wrapper {
+    min-height: calc(100vh - 120px);
+}
+
+/* ======= Footer ======= */
+.oh-footer {
+    background: #161b22;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: #8b949e;
+}
+
+/* ======= Cards / Containers ======= */
+.card-dark {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* ======= Scrollbar ======= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 10px;
+}
+

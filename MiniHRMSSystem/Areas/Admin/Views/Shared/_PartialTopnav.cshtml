@@ -1,10 +1,24 @@
-﻿<header class="topbar">
+﻿
+<header class="topbar">
     <div class="brand">OfficeHub Admin</div>
 
     <!-- BURGER BUTTON -->
     <button id="menuToggle" class="menu-btn d-lg-none">☰</button>
-
-    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-        <button type="submit" class="logout-btn">Logout</button>
-    </form>
+    <!-- Current User Info -->
+    <div class="current-user">
+        @if(User.Identity.IsAuthenticated)
+        {
+            <span class="user-name">Hello, @User.Identity.Name</span>
+        }
+        else
+        {
+            <span>Not logged in</span>
+        }
+    </div>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    }
 </header>

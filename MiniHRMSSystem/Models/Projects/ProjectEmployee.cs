@@ -7,14 +7,14 @@ namespace MiniHRMSSystem.Models.Projects
     public class ProjectEmployee:BaseEntity
     {
         [Key]
-        int id { get; set; }
+        public int Id { get; set; }          // PRIMARY KEY
         [ForeignKey("Project")]
         public int ProjectId { get; set; }
         [ForeignKey(nameof(ProjectId))]
         public Project Project { get; set; }
-        [ForeignKey(nameof(EmployeeId))]
-        public int EmployeeId { get; set; }
         [ForeignKey("Employee")]
+        public int EmployeeId { get; set; }
+        [ForeignKey(nameof(EmployeeId))]
         public Employee Employee { get; set; }
     }
 }

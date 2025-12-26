@@ -1,0 +1,54 @@
+﻿@using MiniHRMSSystem.ViewModels.Accounts
+@model LoginVM
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper d-flex align-items-center justify-content-center">
+    <div class="login-card">
+
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-subtitle">Sign in to continue to OfficeHub</p>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <!-- Password with show/hide -->
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label"></label>
+                <div class="d-flex">
+                    <input asp-for="Password" type="password" id="password" class="form-control" placeholder="Enter your password" />
+                    <button type="button" class="btn btn-outline-secondary ms-2" onclick="togglePassword()">Show</button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger small"></span>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="form-check mb-3">
+                <input asp-for="RememberMe" class="form-check-input" />
+                <label asp-for="RememberMe" class="form-check-label">Remember Me</label>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Account/login.css" />
+}
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

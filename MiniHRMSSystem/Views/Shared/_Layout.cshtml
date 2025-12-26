@@ -11,31 +11,35 @@
     <!-- Bootstrap -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 
-    <!-- Custom CSS -->
+    <!-- Custom Theme CSS -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/OfficeHub.styles.css" asp-append-version="true" />
+
     @await RenderSectionAsync("Styles", required: false)
 </head>
 
-<body>
+<body class="oh-dark">
 
     <!-- ===== Header ===== -->
     <header class="oh-header shadow-sm d-flex align-items-center justify-content-between px-4">
-        <div class="brand">Office<span>Hub</span></div>
-        <div class="nav-btns">
-            @* Add buttons if needed *@
+        <div class="brand">
+            Office<span>Hub</span>
+        </div>
+
+        <div class="nav-btns d-flex align-items-center gap-3">
+            <button class="btn btn-outline-primary btn-sm px-3">Help</button>
+            <button class="btn btn-primary btn-sm px-3">Login</button>
         </div>
     </header>
 
     <!-- ===== Main Wrapper ===== -->
-    <div class="oh-body-wrapper px-3">
+    <div class="oh-body-wrapper container-fluid px-3 py-4">
         <main class="oh-main">
             @RenderBody()
         </main>
     </div>
 
     <!-- ===== Footer ===== -->
-    <footer class="oh-footer text-center">
+    <footer class="oh-footer text-center py-3">
         © @DateTime.Now.Year OfficeHub · All Rights Reserved
     </footer>
 
@@ -43,6 +47,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

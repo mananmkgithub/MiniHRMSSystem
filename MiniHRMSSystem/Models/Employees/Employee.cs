@@ -2,6 +2,7 @@
 using MiniHRMSSystem.Models.Attendances;
 using MiniHRMSSystem.Models.Departments;
 using MiniHRMSSystem.Models.LeaveTypes;
+using MiniHRMSSystem.Models.Projects;
 using MiniHRMSSystem.Models.Salarys;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -42,5 +43,6 @@ namespace MiniHRMSSystem.Models.Employees
         public ICollection<LeaveRequest> LeaveRequests { get; set; }
         public ICollection<Salary> Salaries { get; set; }
         public ICollection<SalarySlip> SalarySlips { get; set; }
+        public ICollection<ProjectEmployee> ProjectEmployees { get; set; } = new List<ProjectEmployee>();
     }
 }
