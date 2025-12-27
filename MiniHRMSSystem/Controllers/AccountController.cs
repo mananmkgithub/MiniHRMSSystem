@@ -16,6 +16,7 @@ namespace OfficeHub.Controllers
         {
             return View();
         }
+
         [HttpPost]
         public async Task<IActionResult> Login(LoginVM model)
         {
@@ -32,6 +33,7 @@ namespace OfficeHub.Controllers
             string role = await _accountService.GetUserRoleAsync(user);
             if (role == "Admin")
             {
+                TempData["Success"] = "Welcome back, " + user.UserName + "!";
                 return RedirectToAction("Index", "Dashboard",new {area="Admin"});
             }
             if(role == "HR")
@@ -45,6 +47,7 @@ namespace OfficeHub.Controllers
         public async Task<IActionResult> Logout()
         {
             await _accountService.LogoutAsync();
+            TempData["Success"] = "You are logged out!";
             return RedirectToAction("Login");
         }
 

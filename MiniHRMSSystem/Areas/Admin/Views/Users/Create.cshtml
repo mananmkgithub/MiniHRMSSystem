@@ -1,0 +1,131 @@
+﻿@{
+    ViewData["Title"] = "Create User";
+    Layout = "/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid px-4 mt-3">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h4 class="text-light mb-1">Create User</h4>
+        <small class="text-muted">Add a new user with role access</small>
+    </div>
+
+    <form method="post" autocomplete="off">
+
+        <div class="row gx-4 gy-4">
+
+            <!-- Email -->
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="form-group-dark">
+                    <label>Email</label>
+                    <input type="email"
+                           name="email"
+                           placeholder="user@company.com"
+                           required />
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="form-group-dark">
+                    <label>Password</label>
+                    <input type="password"
+                           name="password"
+                           placeholder="Minimum 6 characters"
+                           autocomplete="new-password"
+                           required />
+                </div>
+            </div>
+
+            <!-- Role -->
+            <div class="col-lg-6 col-md-6 col-12">
+                <div class="form-group-dark">
+                    <label>Role</label>
+                    <select name="role" class="admin-select" required>
+                        <option value="">Select role</option>
+                        @foreach (var role in ViewBag.Roles)
+                        {
+                            <option value="@role.Name">@role.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-4 d-flex gap-3">
+            <button type="submit" class="btn btn-success px-4">
+                Create User
+            </button>
+
+            <a asp-controller="Users" asp-action="Index" asp-area="Admin" class="btn btn-outline-secondary px-4">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+@section Styles {
+    <style>
+        /* ===== DARK ADMIN FORM – STABLE & CLEAN ===== */
+
+        .form-group-dark {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: visible; /* 🔥 dropdown fix */
+        }
+
+            .form-group-dark label {
+                font-size: 13px;
+                color: #9aa0a6;
+            }
+
+            /* Inputs */
+            .form-group-dark input {
+                background-color: #121212;
+                border: 1px solid #2f2f2f;
+                color: #ffffff;
+                padding: 10px 12px;
+                border-radius: 4px;
+                font-size: 14px;
+                height: 42px;
+            }
+
+                .form-group-dark input:focus {
+                    outline: none;
+                    border-color: #4ade80;
+                    box-shadow: none;
+                }
+
+        /* Select */
+        .admin-select {
+            background-color: #121212;
+            border: 1px solid #2f2f2f;
+            color: #ffffff;
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            height: 42px;
+        }
+
+            .admin-select:focus {
+                outline: none;
+                border-color: #4ade80;
+            }
+
+            /* Dropdown options */
+            .admin-select option {
+                background-color: #121212;
+                color: #ffffff;
+            }
+
+        /* Placeholder */
+        .form-group-dark input::placeholder {
+            color: #6b7280;
+        }
+    </style>
+}

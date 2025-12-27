@@ -1,54 +1,69 @@
 ﻿@using MiniHRMSSystem.ViewModels.Accounts
 @model LoginVM
+
 @{
     ViewData["Title"] = "Login";
 }
 
-<div class="login-wrapper d-flex align-items-center justify-content-center">
+<div class="login-page">
     <div class="login-card">
-
-        <h2 class="login-title">Welcome Back</h2>
-        <p class="login-subtitle">Sign in to continue to OfficeHub</p>
-
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
-
+        <h3 class="login-title">Welcome Back</h3>
+        <p class="login-subtitle">Sign in to continue to <strong>OfficeHub</strong></p>
+        <form asp-action="Login" method="post" autocomplete="off">
+            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
             <!-- Email -->
-            <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+            <div class="form-group-dark">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" placeholder="name@gmail.com" />
                 <span asp-validation-for="Email" class="text-danger small"></span>
             </div>
+            <!-- Password -->
+            <div class="form-group-dark">
+                <label asp-for="Password"></label>
+                <div class="password-wrapper">
+                    <input asp-for="Password"
+                           type="password"
+                           id="passwordInput"
+                           placeholder="Enter your password" />
 
-            <!-- Password with show/hide -->
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <div class="d-flex">
-                    <input asp-for="Password" type="password" id="password" class="form-control" placeholder="Enter your password" />
-                    <button type="button" class="btn btn-outline-secondary ms-2" onclick="togglePassword()">Show</button>
+                    <span class="toggle-password"
+                          id="togglePassword"
+                          onclick="togglePassword()">
+                        Show
+                    </span>
                 </div>
                 <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
-
-            <!-- Remember Me -->
-            <div class="form-check mb-3">
-                <input asp-for="RememberMe" class="form-check-input" />
-                <label asp-for="RememberMe" class="form-check-label">Remember Me</label>
+            <!-- Remember -->
+            <div class="remember-row">
+                <input asp-for="RememberMe" />
+                <label asp-for="RememberMe">Remember me</label>
             </div>
-
             <!-- Submit -->
-            <button type="submit" class="btn btn-primary w-100">Login</button>
+            <button type="submit" class="btn-login">
+                Sign In
+            </button>
         </form>
-
     </div>
 </div>
-
 @section Styles {
     <link rel="stylesheet" href="~/css/Account/login.css" />
 }
-
 @section Scripts {
     @{
+        if (TempData["Success"] != null)
+        {
+            <script>
+                Swal.fire({
+                    toast: true,
+                    position: 'top-end',
+                    icon: 'info',
+                    title: '@TempData["Success"]',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+            </script>
+        }
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
 }

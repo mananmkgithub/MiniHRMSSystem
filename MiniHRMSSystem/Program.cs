@@ -8,6 +8,8 @@ using MiniHRMSSystem.Services.Implementations.Accounts;
 var builder = WebApplication.CreateBuilder(args);
 //Register Services
 builder.Services.AddScoped<IAccountService,AccountService>();
+builder.Services.AddScoped<IUserService,UserService>();
+
 builder.Services.AddDbContext<Hdbcontext>(items=>items.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 // Add services to the container.
 builder.Services.AddControllersWithViews();

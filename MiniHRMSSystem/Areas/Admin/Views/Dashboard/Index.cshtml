@@ -13,3 +13,19 @@
 @section Styles {
     <link rel="stylesheet" href="~/css/Admin/dashboard.css" />
 }
+@section Scripts {
+    @if (TempData["Success"] != null)
+    {
+        <script>
+             Swal.fire({
+               toast: true,
+               position: 'top-end',
+               icon: 'success',
+               title: '@TempData["Success"]',
+               showConfirmButton: false,
+               timer: 2000,
+               timerProgressBar: true
+            });
+        </script>
+    }
+}

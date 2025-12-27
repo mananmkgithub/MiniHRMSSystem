@@ -3,13 +3,14 @@
 
 // Write your JavaScript code.
 function togglePassword() {
-    const password = document.getElementById("password");
-    const btn = event.currentTarget;
-    if (password.type === "password") {
-        password.type = "text";
-        btn.textContent = "Hide";
+    const input = document.getElementById("passwordInput");
+    const toggle = document.getElementById("togglePassword");
+
+    if (input.type === "password") {
+        input.type = "text";
+        toggle.innerText = "Hide";
     } else {
-        password.type = "password";
-        btn.textContent = "Show";
+        input.type = "password";
+        toggle.innerText = "Show";
     }
 }
